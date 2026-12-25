@@ -1,0 +1,9 @@
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:25:02 GMT
+
+{"state":"已连接","running":true,"stopping":false,"lastFrame":1798169102758,"index":0,"captureFps":29.706440950526893,"previewFps":21.151914028191573,"encodingMs":28.289,"driverFps":30.00003000003,"requestedFps":30,"previewFpsLimit":25,"width":1920,"height":1080}

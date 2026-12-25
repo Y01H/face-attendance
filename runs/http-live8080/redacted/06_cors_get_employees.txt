@@ -1,0 +1,11 @@
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Access-Control-Allow-Origin: http://evil.example
+Access-Control-Allow-Credentials: true
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:25:14 GMT
+
+[{"employeeId":"1*","name":"1*","active":false,"templates":0},{"employeeId":"1***","name":"1***","active":false,"templates":0},{"employeeId":"A***","name":"T*","active":false,"templates":0},{"employeeId":"A***","name":"T**","active":false,"templates":0},{"employeeId":"A***","name":"呼**","active":false,"templates":0},{"employeeId":"A****","name":"杨**","active":true,"templates":2},{"employeeId":"A***","name":"梁**","active":true,"templates":5},{"employeeId":"H****","name":"呼**","active":false,"templates":0},{"employeeId":"H****","name":"呼**","active":true,"templates":5},{"employeeId":"H*****","name":"倪**","active":true,"templates":5},{"employeeId":"Z*","name":"张*","active":true,"templates":5}]

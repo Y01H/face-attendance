@@ -4,25 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>实时人脸识别</title>
-  <link rel="stylesheet" href="/face.css">
+  <link rel="stylesheet" href="/face.css?v=bright-error">
 </head>
 <body>
-  <main>
-    <section class="live-card" aria-label="实时人脸识别">
+  <main id="viewer" aria-label="实时人脸识别">
+    <!-- 视频和检测框使用同一种缩放方式，切换显示模式时保持对齐。 -->
+    <div id="video" class="video">
+      <canvas id="camera" width="640" height="480" aria-label="实时摄像头画面"></canvas>
+      <canvas id="boxes" width="640" height="480" aria-hidden="true"></canvas>
+      <div id="cameraNotice" role="status">正在连接摄像头</div>
+    </div>
+    <header>
       <h1>实时画面</h1>
-      <div class="video">
-        <canvas id="camera" width="640" height="480" aria-label="实时摄像头画面"></canvas>
-        <canvas id="boxes" width="640" height="480" aria-hidden="true"></canvas>
-        <div id="cameraNotice" role="status">正在连接摄像头</div>
+      <div class="controls">
+        <button id="fit" type="button">完整画面</button>
+        <button id="fullscreen" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="expand" d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+            <path class="shrink" d="M4 9h5V4m6 0v5h5M9 20v-5H4m11 5v-5h5"/>
+          </svg>
+          <span id="fullscreenLabel">全屏</span>
+        </button>
       </div>
-      <div class="recognition" aria-live="polite">
-        <strong id="message">等待识别…</strong>
-        <span id="identity"></span>
+    </header>
+    <footer>
+      <div class="result" aria-live="polite">
+        <div class="recognition">
+          <strong id="message">等待确认识别结果</strong>
+          <span id="identity"></span>
+        </div>
+        <div id="attendanceState"></div>
       </div>
-      <div id="cameraState" class="meta">正在连接…</div>
-    </section>
+      <details>
+        <summary>视频信息</summary>
+        <div id="cameraState">正在连接…</div>
+      </details>
+    </footer>
   </main>
+  <!-- 先加载共享播放器，再加载实时页面逻辑。 -->
   <script src="/preview.js"></script>
-  <script src="/face.js"></script>
+  <script src="/face.js?v=waiting"></script>
 </body>
 </html>

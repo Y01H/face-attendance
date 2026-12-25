@@ -1,0 +1,9 @@
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:25:02 GMT
+
+{"items":[{"employeeId":"1*","name":"1*","active":false,"templates":0},{"employeeId":"1***","name":"1***","active":false,"templates":0},{"employeeId":"A***","name":"T*","active":false,"templates":0},{"employeeId":"A***","name":"T**","active":false,"templates":0},{"employeeId":"A***","name":"呼**","active":false,"templates":0},{"employeeId":"A****","name":"杨**","active":true,"templates":2},{"employeeId":"A***","name":"梁**","active":true,"templates":5},{"employeeId":"H****","name":"呼**","active":false,"templates":0},{"employeeId":"H****","name":"呼**","active":true,"templates":5},{"employeeId":"H*****","name":"倪**","active":true,"templates":5}],"page":1,"size":10,"total":11,"totalPages":2}

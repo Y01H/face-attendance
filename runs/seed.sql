@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS employee_cache(employee_id VARCHAR(64) PRIMARY KEY, employee_name VARCHAR(100), active BOOLEAN NOT NULL);
+CREATE TABLE IF NOT EXISTS template_cache(template_id VARCHAR(36) PRIMARY KEY, employee_id VARCHAR(64), model_version VARCHAR(64), feature BLOB NOT NULL);
+CREATE TABLE IF NOT EXISTS cache_meta(id INT PRIMARY KEY, fetched_at BIGINT NOT NULL);
+CREATE TABLE IF NOT EXISTS terminal_station(id INT PRIMARY KEY, station_uuid VARCHAR(16) NOT NULL);
+CREATE TABLE IF NOT EXISTS attendance_event(event_id VARCHAR(36) PRIMARY KEY,employee_id VARCHAR(64),employee_name VARCHAR(100),device_id VARCHAR(64),occurred_at VARCHAR(40),epoch_ms BIGINT,punch_type VARCHAR(20),similarity DOUBLE,cloud_status VARCHAR(20),remote_status VARCHAR(20),retry_count INT DEFAULT 0,last_error VARCHAR(500),next_attempt BIGINT DEFAULT 0);
+MERGE INTO employee_cache KEY(employee_id) VALUES('E10001','张三',TRUE);
+MERGE INTO employee_cache KEY(employee_id) VALUES('E10002','李四',TRUE);
+MERGE INTO employee_cache KEY(employee_id) VALUES('E10003','王五',FALSE);
+MERGE INTO attendance_event KEY(event_id) VALUES('11111111-1111-4111-8111-111111111111','E10001','张三','terminal-001','2026-12-25T02:00:00Z',1798164000000,'PUNCH',0.931,'SYNCED','SYNCED',0,NULL,0);
+MERGE INTO attendance_event KEY(event_id) VALUES('22222222-2222-4222-8222-222222222222','E10002','李四','terminal-001','2026-12-25T02:05:00Z',1798164300000,'PUNCH',0.887,'PENDING','FAILED',3,'HTTP 500 第三方业务未确认',0);
+MERGE INTO attendance_event KEY(event_id) VALUES('33333333-3333-4333-8333-333333333333','E10003','王五','terminal-001','2026-12-25T02:10:00Z',1798164600000,'PUNCH',0.842,'PENDING','PENDING',0,NULL,0);

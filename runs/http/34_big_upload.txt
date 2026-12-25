@@ -1,0 +1,12 @@
+HTTP/1.1 100 
+
+HTTP/1.1 500 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:53 GMT
+Connection: close
+
+{"message":"操作失败，请检查输入或服务配置"}

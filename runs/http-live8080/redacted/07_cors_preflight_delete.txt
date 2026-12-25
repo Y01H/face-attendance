@@ -1,0 +1,12 @@
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Access-Control-Allow-Origin: http://evil.example
+Access-Control-Allow-Methods: DELETE
+Access-Control-Allow-Headers: content-type
+Access-Control-Allow-Credentials: true
+Access-Control-Max-Age: 1800
+Content-Length: 0
+Date: Fri, 25 Dec 2026 03:25:14 GMT
+

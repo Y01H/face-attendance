@@ -1,0 +1,9 @@
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:42 GMT
+
+[{"eventId":"33333333-3333-4333-8333-333333333333","employeeId":"E10003","employeeName":"王五","deviceId":"terminal-001","occurredAt":"2026-12-25T02:10:00Z","punchType":"PUNCH","similarity":0.842,"cloudStatus":"PENDING","remoteStatus":"PENDING","retryCount":0,"lastError":null,"nextAttempt":0},{"eventId":"22222222-2222-4222-8222-222222222222","employeeId":"E10002","employeeName":"李四","deviceId":"terminal-001","occurredAt":"2026-12-25T02:05:00Z","punchType":"PUNCH","similarity":0.887,"cloudStatus":"PENDING","remoteStatus":"FAILED","retryCount":3,"lastError":"HTTP 500 第三方业务未确认","nextAttempt":0},{"eventId":"11111111-1111-4111-8111-111111111111","employeeId":"E10001","employeeName":"张三","deviceId":"terminal-001","occurredAt":"2026-12-25T02:00:00Z","punchType":"PUNCH","similarity":0.931,"cloudStatus":"SYNCED","remoteStatus":"SYNCED","retryCount":0,"lastError":null,"nextAttempt":0}]

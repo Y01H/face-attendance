@@ -1,0 +1,276 @@
+﻿=== 01_employees_no_auth (curl exit 0) ===
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+
+[{"employeeId":"E10001","name":"张三","active":true,"templates":0},{"employeeId":"E10002","name":"李四","active":true,"templates":0},{"employeeId":"E10003","name":"王五","active":false,"templates":0}]
+=== 02_events_no_auth (curl exit 0) ===
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+
+[{"eventId":"33333333-3333-4333-8333-333333333333","employeeId":"E10003","employeeName":"王五","deviceId":"terminal-001","occurredAt":"2026-12-25T02:10:00Z","punchType":"PUNCH","similarity":0.842,"cloudStatus":"PENDING","remoteStatus":"PENDING","retryCount":0,"lastError":null,"nextAttempt":0},{"eventId":"22222222-2222-4222-8222-222222222222","employeeId":"E10002","employeeName":"李四","deviceId":"terminal-001","occurredAt":"2026-12-25T02:05:00Z","punchType":"PUNCH","similarity":0.887,"cloudStatus":"PENDING","remoteStatus":"FAILED","retryCount":3,"lastError":"HTTP 500 第三方业务未确认","nextAttempt":0},{"eventId":"11111111-1111-4111-8111-111111111111","employeeId":"E10001","employeeName":"张三","deviceId":"terminal-001","occurredAt":"2026-12-25T02:00:00Z","punchType":"PUNCH","similarity":0.931,"cloudStatus":"SYNCED","remoteStatus":"SYNCED","retryCount":0,"lastError":null,"nextAttempt":0}]
+=== 03_status_no_auth (curl exit 0) ===
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+
+{"camera":{"state":"已关闭","running":false,"stopping":false,"lastFrame":0,"index":0,"captureFps":0.0,"previewFps":0.0,"encodingMs":0.0,"driverFps":0.0,"requestedFps":0,"previewFpsLimit":0,"width":640,"height":480},"gallery":{"configured":false,"state":"同步失败：请检查云端连接、建表及特征格式","lastSync":0,"cacheUsable":false,"employees":3,"templates":0},"recognition":{"enabled":true,"message":"人脸缓存尚未同步或已过期，请连接云端","recognition":{"faceCount":0,"message":null,"employeeId":null,"employeeName":null,"similarity":0.0,"runnerUp":0.0,"box":null,"accepted":false,"blur":0.0,"brightness":0.0},"confirmed":false,"attendanceActive":false,"enrollmentActive":false,"lastEvent":null,"inferenceMs":0.0,"frameAt":0,"recognitionOnly":true},"sync":{"cloud":"仅识别模式，不同步打卡记录","thirdPartyEnabled":false,"thirdParty":"第三方接口未启用","recognitionPending":0,"counts":{"TOTAL":3,"CLOUD_PENDING":2,"REMOTE_PENDING":1,"REMOTE_FAILED":1}},"modelVersion":"sface-2021dec-128-v1"}
+=== 04_face_live_no_auth (curl exit 0) ===
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Cache-Control: no-store
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+
+{"camera":{"state":"已关闭","running":false,"stopping":false,"lastFrame":0,"index":0,"captureFps":0.0,"previewFps":0.0,"encodingMs":0.0,"driverFps":0.0,"requestedFps":0,"previewFpsLimit":0,"width":640,"height":480},"recognition":{"enabled":true,"message":"人脸缓存尚未同步或已过期，请连接云端","recognition":{"faceCount":0,"message":null,"employeeId":null,"employeeName":null,"similarity":0.0,"runnerUp":0.0,"box":null,"accepted":false,"blur":0.0,"brightness":0.0},"confirmed":false,"attendanceActive":false,"enrollmentActive":false,"lastEvent":null,"inferenceMs":0.0,"frameAt":0,"recognitionOnly":true},"thirdPartyStatus":"等待实时识别视频连接","serverTime":1798167821741}
+=== 05_cors_get_evil_origin (curl exit 0) ===
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Access-Control-Allow-Origin: http://evil.example
+Access-Control-Allow-Credentials: true
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+
+[{"employeeId":"E10001","name":"张三","active":true,"templates":0},{"employeeId":"E10002","name":"李四","active":true,"templates":0},{"employeeId":"E10003","name":"王五","active":false,"templates":0}]
+=== 06_cors_preflight_delete (curl exit 0) ===
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Access-Control-Allow-Origin: http://evil.example
+Access-Control-Allow-Methods: DELETE
+Access-Control-Allow-Headers: content-type
+Access-Control-Allow-Credentials: true
+Access-Control-Max-Age: 1800
+Content-Length: 0
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+
+
+=== 07_delete_employee_no_auth (curl exit 0) ===
+HTTP/1.1 503 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+Connection: close
+
+{"message":"云端数据库尚未配置，设置 CLOUD_DB_URL/USER/PASSWORD 并执行 sql/cloud-mysql.sql"}
+=== 08_employees_after_delete (curl exit 0) ===
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+
+[{"employeeId":"E10001","name":"张三","active":true,"templates":0},{"employeeId":"E10002","name":"李四","active":true,"templates":0},{"employeeId":"E10003","name":"王五","active":false,"templates":0}]
+=== 09_recognition_false_no_auth (curl exit 0) ===
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+
+{"enabled":false,"message":"人脸缓存尚未同步或已过期，请连接云端","recognition":{"faceCount":0,"message":null,"employeeId":null,"employeeName":null,"similarity":0.0,"runnerUp":0.0,"box":null,"accepted":false,"blur":0.0,"brightness":0.0},"confirmed":false,"attendanceActive":false,"enrollmentActive":false,"lastEvent":null,"inferenceMs":0.0,"frameAt":0,"recognitionOnly":true}
+=== 10_recognition_true_no_auth (curl exit 0) ===
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+
+{"enabled":true,"message":"人脸缓存尚未同步或已过期，请连接云端","recognition":{"faceCount":0,"message":null,"employeeId":null,"employeeName":null,"similarity":0.0,"runnerUp":0.0,"box":null,"accepted":false,"blur":0.0,"brightness":0.0},"confirmed":false,"attendanceActive":false,"enrollmentActive":false,"lastEvent":null,"inferenceMs":0.0,"frameAt":0,"recognitionOnly":true}
+=== 11_camera_stop_no_auth (curl exit 0) ===
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+
+{"state":"已关闭","running":false,"stopping":false,"lastFrame":0,"index":0,"captureFps":0.0,"previewFps":0.0,"encodingMs":0.0,"driverFps":0.0,"requestedFps":0,"previewFpsLimit":0,"width":640,"height":480}
+=== 12_enroll_camera_no_auth (curl exit 0) ===
+HTTP/1.1 500 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+Connection: close
+
+{"message":"操作失败，请检查输入或服务配置"}
+=== 13_enable_employee_cloud_off (curl exit 0) ===
+HTTP/1.1 500 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+Connection: close
+
+{"message":"操作失败，请检查输入或服务配置"}
+=== 14_page_bad_status (curl exit 0) ===
+HTTP/1.1 400 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+Connection: close
+
+{"message":"员工状态仅支持 active、inactive 或 all"}
+=== 15_page_bad_page (curl exit 0) ===
+HTTP/1.1 400 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+Connection: close
+
+{"message":"页码必须为整数"}
+=== 16_page_bad_size (curl exit 0) ===
+HTTP/1.1 400 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+Connection: close
+
+{"message":"每页条数须在 1 至 100 之间"}
+=== 17_page_boundary (curl exit 0) ===
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:42 GMT
+
+{"items":[{"employeeId":"E10001","name":"张三","active":true,"templates":0},{"employeeId":"E10002","name":"李四","active":true,"templates":0},{"employeeId":"E10003","name":"王五","active":false,"templates":0}],"page":1,"size":100,"total":3,"totalPages":1}
+=== 18_unknown_api (curl exit 0) ===
+HTTP/1.1 404 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:42 GMT
+
+{"timestamp":"2026-12-25T03:03:42.503+00:00","status":404,"error":"Not Found","path":"/api/no-such-endpoint"}
+=== 19_h2_console (curl exit 0) ===
+HTTP/1.1 404 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:42 GMT
+
+{"timestamp":"2026-12-25T03:03:42.551+00:00","status":404,"error":"Not Found","path":"/h2-console/"}
+=== 20_actuator (curl exit 0) ===
+HTTP/1.1 404 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:42 GMT
+
+{"timestamp":"2026-12-25T03:03:42.601+00:00","status":404,"error":"Not Found","path":"/actuator"}
+=== 21_config_leak (curl exit 0) ===
+HTTP/1.1 404 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Disposition: inline;filename=f.txt
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:42 GMT
+
+{"timestamp":"2026-12-25T03:03:42.648+00:00","status":404,"error":"Not Found","path":"/config/env.ps1"}
+=== 22_path_traversal_static (curl exit 0) ===
+HTTP/1.1 404 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Disposition: inline;filename=f.txt
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:42 GMT
+
+{"timestamp":"2026-12-25T03:03:42.705+00:00","status":404,"error":"Not Found","path":"/config/env.ps1"}
+=== 23_path_traversal_encoded (curl exit 0) ===
+HTTP/1.1 400 
+Content-Type: text/html;charset=utf-8
+Content-Language: en
+Content-Length: 435
+Date: Fri, 25 Dec 2026 03:03:42 GMT
+Connection: close
+
+<!doctype html><html lang="en"><head><title>HTTP Status 400 – Bad Request</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 400 – Bad Request</h1></body></html>
+=== 24_upload_invalid_file (curl exit 0) ===
+HTTP/1.1 400 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:42 GMT
+Connection: close
+
+{"message":"仅支持可解码的 JPEG/PNG 图片"}
+=== 25_face_check_no_cache (curl exit 0) ===
+HTTP/1.1 503 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:42 GMT
+Connection: close
+
+{"message":"请先同步云端人脸模板"}
+=== 26_page_all (curl exit 0) ===
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:42 GMT
+
+{"items":[{"employeeId":"E10001","name":"张三","active":true,"templates":0},{"employeeId":"E10002","name":"李四","active":true,"templates":0},{"employeeId":"E10003","name":"王五","active":false,"templates":0}],"page":1,"size":100,"total":3,"totalPages":1}

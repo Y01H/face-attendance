@@ -1,0 +1,10 @@
+HTTP/1.1 503 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+Connection: close
+
+{"message":"云端数据库尚未配置，设置 CLOUD_DB_URL/USER/PASSWORD 并执行 sql/cloud-mysql.sql"}

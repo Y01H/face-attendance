@@ -1,12 +1,14 @@
 -- 在云端 MySQL 8.0 执行。已有数据库可以只执行 CREATE TABLE 部分。
 CREATE DATABASE IF NOT EXISTS face_attendance CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE face_attendance;
+-- 员工 ID 同时关联人脸模板和考勤记录。停用状态随模板缓存同步到终端。
 CREATE TABLE IF NOT EXISTS fa_employee (
  employee_id VARCHAR(64) COLLATE utf8mb4_bin PRIMARY KEY,
  employee_name VARCHAR(100) NOT NULL,
  active BOOLEAN NOT NULL DEFAULT TRUE,
  updated_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3)
 ) ENGINE=InnoDB;
+-- 每个员工可有多份人脸模板，feature 存放带模型版本的加密特征。
 CREATE TABLE IF NOT EXISTS fa_face_template (
  template_id VARCHAR(36) PRIMARY KEY,
  employee_id VARCHAR(64) COLLATE utf8mb4_bin NOT NULL,
@@ -16,6 +18,7 @@ CREATE TABLE IF NOT EXISTS fa_face_template (
  INDEX idx_face_employee(employee_id),
  CONSTRAINT fk_face_employee FOREIGN KEY(employee_id) REFERENCES fa_employee(employee_id)
 ) ENGINE=InnoDB;
+-- event_id 由终端生成，用作重复补传时的去重主键。
 CREATE TABLE IF NOT EXISTS fa_attendance_event (
  event_id VARCHAR(36) PRIMARY KEY,
  employee_id VARCHAR(64) COLLATE utf8mb4_bin NOT NULL,

@@ -1,0 +1,156 @@
+{
+  "base": "http://127.0.0.1:18090",
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "results": [
+    {
+      "name": "F01_face_detects_before_any_template",
+      "ok": true,
+      "detail": "HTTP 200, faceCount=1, accepted=false, message=暂无可用人脸模板",
+      "raw": {
+        "faceCount": 1,
+        "message": "暂无可用人脸模板",
+        "employeeId": null,
+        "employeeName": null,
+        "similarity": -1,
+        "runnerUp": -1,
+        "box": [
+          207,
+          182,
+          145,
+          206
+        ],
+        "accepted": false,
+        "blur": 540.7225862634972,
+        "brightness": 127.35329762303313
+      }
+    },
+    {
+      "name": "F02_enroll_real_face_photo",
+      "ok": true,
+      "detail": "HTTP 200, 人脸模板已保存到云端",
+      "raw": {
+        "message": "人脸模板已保存到云端"
+      }
+    },
+    {
+      "name": "F03_enrolled_employee_visible_with_template",
+      "ok": true,
+      "detail": "employee={\"employeeId\":\"QA-FACE\",\"name\":\"模型样例员工\",\"active\":true,\"templates\":1}",
+      "raw": {
+        "employeeId": "QA-FACE",
+        "name": "模型样例员工",
+        "active": true,
+        "templates": 1
+      }
+    },
+    {
+      "name": "F04_real_model_matches_same_photo",
+      "ok": true,
+      "detail": "HTTP 200, accepted=true, employeeId=QA-FACE, similarity=1, message=识别通过",
+      "raw": {
+        "faceCount": 1,
+        "message": "识别通过",
+        "employeeId": "QA-FACE",
+        "employeeName": "模型样例员工",
+        "similarity": 1,
+        "runnerUp": -1,
+        "box": [
+          207,
+          182,
+          145,
+          206
+        ],
+        "accepted": true,
+        "blur": 540.7225862634972,
+        "brightness": 127.35329762303313
+      }
+    },
+    {
+      "name": "F05_real_model_matches_brightness_variant",
+      "ok": true,
+      "detail": "HTTP 200, accepted=true, employeeId=QA-FACE, similarity=0.9857830812202112, message=识别通过",
+      "raw": {
+        "faceCount": 1,
+        "message": "识别通过",
+        "employeeId": "QA-FACE",
+        "employeeName": "模型样例员工",
+        "similarity": 0.9857830812202112,
+        "runnerUp": -1,
+        "box": [
+          209,
+          184,
+          143,
+          204
+        ],
+        "accepted": true,
+        "blur": 543.6470093714449,
+        "brightness": 132.57754010695186
+      }
+    },
+    {
+      "name": "F06_five_template_limit_accumulates",
+      "ok": true,
+      "detail": "added=4, templates=5",
+      "raw": {
+        "employeeId": "QA-FACE",
+        "name": "模型样例员工",
+        "active": true,
+        "templates": 5
+      }
+    },
+    {
+      "name": "F07_sixth_template_rejected",
+      "ok": true,
+      "detail": "HTTP 400, 每人最多保存 5 个模板，请先删除旧模板",
+      "raw": {
+        "message": "每人最多保存 5 个模板，请先删除旧模板"
+      }
+    },
+    {
+      "name": "F08_duplicate_face_is_ambiguous",
+      "ok": true,
+      "detail": "enroll2=true, HTTP 200, accepted=false, message=未知人员或匹配不明确, similarity=1, runnerUp=1",
+      "raw": {
+        "faceCount": 1,
+        "message": "未知人员或匹配不明确",
+        "employeeId": null,
+        "employeeName": null,
+        "similarity": 1,
+        "runnerUp": 1,
+        "box": [
+          207,
+          182,
+          145,
+          206
+        ],
+        "accepted": false,
+        "blur": 540.7225862634972,
+        "brightness": 127.35329762303313
+      }
+    },
+    {
+      "name": "F09_disable_removes_template_immediately",
+      "ok": true,
+      "detail": "delete=200, HTTP 200, accepted=true, employeeId=QA-FACE, message=识别通过",
+      "raw": {
+        "faceCount": 1,
+        "message": "识别通过",
+        "employeeId": "QA-FACE",
+        "employeeName": "模型样例员工",
+        "similarity": 1,
+        "runnerUp": -1,
+        "box": [
+          207,
+          182,
+          145,
+          206
+        ],
+        "accepted": true,
+        "blur": 540.7225862634972,
+        "brightness": 127.35329762303313
+      }
+    }
+  ]
+}

@@ -1,0 +1,1136 @@
+{
+  "base": "http://127.0.0.1:18090",
+  "startedAt": "2026-12-25T05:21:40.329Z",
+  "total": 53,
+  "passed": 51,
+  "failed": 2,
+  "results": [
+    {
+      "name": "T01_api_status",
+      "ok": true,
+      "status": 200,
+      "durationMs": 48,
+      "contentType": "application/json",
+      "response": {
+        "camera": {
+          "state": "已关闭",
+          "running": false,
+          "stopping": false,
+          "lastFrame": 0,
+          "index": 0,
+          "captureFps": 0,
+          "previewFps": 0,
+          "encodingMs": 0,
+          "driverFps": 0,
+          "requestedFps": 0,
+          "previewFpsLimit": 0,
+          "width": 640,
+          "height": 480
+        },
+        "gallery": {
+          "configured": true,
+          "state": "已连接",
+          "lastSync": 1798175817961,
+          "cacheUsable": true,
+          "employees": 14,
+          "templates": 0
+        },
+        "recognition": {
+          "enabled": true,
+          "message": "识别暂不可用，请检查摄像头与本地存储",
+          "recognition": {
+            "faceCount": 0,
+            "message": null,
+            "employeeId": null,
+            "employeeName": null,
+            "similarity": 0,
+            "runnerUp": 0,
+            "box": null,
+            "accepted": false,
+            "blur": 0,
+            "brightness": 0
+          },
+          "confirmed": false,
+          "attendanceActive": false,
+          "enrollmentActive": false,
+          "lastEvent": null,
+          "inferenceMs": 0,
+          "frameAt": 0,
+          "recognitionOnly": true
+        },
+        "sync": {
+          "cloud": "仅识别模式，不同步打卡记录",
+          "thirdPartyEnabled": false,
+          "thirdParty": "第三方接口未启用",
+          "recognitionPending": 0,
+          "counts": {
+            "TOTAL": 0,
+            "CLOUD_PENDING": null,
+            "REMOTE_PENDING": null,
+            "REMOTE_FAILED": null
+          }
+        },
+        "modelVersion": "sface-2021dec-128-v1"
+      }
+    },
+    {
+      "name": "T02_gallery_refresh",
+      "ok": true,
+      "status": 200,
+      "durationMs": 15,
+      "contentType": "application/json",
+      "response": {
+        "configured": true,
+        "state": "已连接",
+        "lastSync": 1798176099609,
+        "cacheUsable": true,
+        "employees": 14,
+        "templates": 0
+      }
+    },
+    {
+      "name": "T03_employees_all",
+      "ok": true,
+      "status": 200,
+      "durationMs": 6,
+      "contentType": "application/json",
+      "response": [
+        {
+          "employeeId": "E10001",
+          "name": "张三",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10002",
+          "name": "李四",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10003",
+          "name": "王五",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10004",
+          "name": "赵六",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10005",
+          "name": "钱七",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10006",
+          "name": "孙八",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10007",
+          "name": "周九",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10008",
+          "name": "吴十",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10009",
+          "name": "郑一",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10010",
+          "name": "冯二",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10011",
+          "name": "陈三",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10012",
+          "name": "褚四",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E19901",
+          "name": "停用甲",
+          "active": false,
+          "templates": 0
+        },
+        {
+          "employeeId": "E19902",
+          "name": "停用乙",
+          "active": false,
+          "templates": 0
+        }
+      ]
+    },
+    {
+      "name": "T04_employees_page_active_1",
+      "ok": true,
+      "status": 200,
+      "durationMs": 6,
+      "contentType": "application/json",
+      "response": {
+        "items": [
+          {
+            "employeeId": "E10001",
+            "name": "张三",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10002",
+            "name": "李四",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10003",
+            "name": "王五",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10004",
+            "name": "赵六",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10005",
+            "name": "钱七",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10006",
+            "name": "孙八",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10007",
+            "name": "周九",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10008",
+            "name": "吴十",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10009",
+            "name": "郑一",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10010",
+            "name": "冯二",
+            "active": true,
+            "templates": 0
+          }
+        ],
+        "page": 1,
+        "size": 10,
+        "total": 12,
+        "totalPages": 2
+      }
+    },
+    {
+      "name": "T05_employees_page_active_2",
+      "ok": true,
+      "status": 200,
+      "durationMs": 4,
+      "contentType": "application/json",
+      "response": {
+        "items": [
+          {
+            "employeeId": "E10011",
+            "name": "陈三",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10012",
+            "name": "褚四",
+            "active": true,
+            "templates": 0
+          }
+        ],
+        "page": 2,
+        "size": 10,
+        "total": 12,
+        "totalPages": 2
+      }
+    },
+    {
+      "name": "T06_employees_page_inactive",
+      "ok": true,
+      "status": 200,
+      "durationMs": 4,
+      "contentType": "application/json",
+      "response": {
+        "items": [
+          {
+            "employeeId": "E19901",
+            "name": "停用甲",
+            "active": false,
+            "templates": 0
+          },
+          {
+            "employeeId": "E19902",
+            "name": "停用乙",
+            "active": false,
+            "templates": 0
+          }
+        ],
+        "page": 1,
+        "size": 10,
+        "total": 2,
+        "totalPages": 1
+      }
+    },
+    {
+      "name": "T07_employees_page_all_size_100",
+      "ok": true,
+      "status": 200,
+      "durationMs": 4,
+      "contentType": "application/json",
+      "response": {
+        "items": [
+          {
+            "employeeId": "E10001",
+            "name": "张三",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10002",
+            "name": "李四",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10003",
+            "name": "王五",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10004",
+            "name": "赵六",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10005",
+            "name": "钱七",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10006",
+            "name": "孙八",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10007",
+            "name": "周九",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10008",
+            "name": "吴十",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10009",
+            "name": "郑一",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10010",
+            "name": "冯二",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10011",
+            "name": "陈三",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10012",
+            "name": "褚四",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E19901",
+            "name": "停用甲",
+            "active": false,
+            "templates": 0
+          },
+          {
+            "employeeId": "E19902",
+            "name": "停用乙",
+            "active": false,
+            "templates": 0
+          }
+        ],
+        "page": 1,
+        "size": 100,
+        "total": 14,
+        "totalPages": 1
+      }
+    },
+    {
+      "name": "T08_page_number_clamped",
+      "ok": true,
+      "status": 200,
+      "durationMs": 4,
+      "contentType": "application/json",
+      "response": {
+        "items": [
+          {
+            "employeeId": "E10011",
+            "name": "陈三",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E10012",
+            "name": "褚四",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E19901",
+            "name": "停用甲",
+            "active": false,
+            "templates": 0
+          },
+          {
+            "employeeId": "E19902",
+            "name": "停用乙",
+            "active": false,
+            "templates": 0
+          }
+        ],
+        "page": 2,
+        "size": 10,
+        "total": 14,
+        "totalPages": 2
+      }
+    },
+    {
+      "name": "T09_page_size_101_rejected",
+      "ok": true,
+      "status": 400,
+      "durationMs": 12,
+      "contentType": "application/json",
+      "response": {
+        "message": "每页条数须在 1 至 100 之间"
+      }
+    },
+    {
+      "name": "T10_page_status_unknown_rejected",
+      "ok": true,
+      "status": 400,
+      "durationMs": 5,
+      "contentType": "application/json",
+      "response": {
+        "message": "员工状态仅支持 active、inactive 或 all"
+      }
+    },
+    {
+      "name": "T11_page_non_integer_rejected",
+      "ok": true,
+      "status": 400,
+      "durationMs": 6,
+      "contentType": "application/json",
+      "response": {
+        "message": "页码必须为整数"
+      }
+    },
+    {
+      "name": "T12_rename_conflict_409",
+      "ok": true,
+      "status": 409,
+      "durationMs": 142,
+      "contentType": "application/json",
+      "response": {
+        "message": "新员工编号已被使用"
+      }
+    },
+    {
+      "name": "T13_rename_missing_404",
+      "ok": true,
+      "status": 404,
+      "durationMs": 6,
+      "contentType": "application/json",
+      "response": {
+        "message": "员工编号不存在，请刷新列表"
+      }
+    },
+    {
+      "name": "T14_rename_invalid_400",
+      "ok": true,
+      "status": 400,
+      "durationMs": 8,
+      "contentType": "application/json",
+      "response": {
+        "message": "员工编号仅支持 1～64 位字母、数字、点、横线、下划线"
+      }
+    },
+    {
+      "name": "T15_rename_success",
+      "ok": true,
+      "status": 200,
+      "durationMs": 14,
+      "contentType": "application/json",
+      "response": {
+        "employeeId": "E20012",
+        "message": "员工编号已改为 E20012"
+      }
+    },
+    {
+      "name": "T16_rename_visible_in_cache",
+      "ok": true,
+      "status": 200,
+      "durationMs": 3,
+      "contentType": "application/json",
+      "response": {
+        "items": [
+          {
+            "employeeId": "E10011",
+            "name": "陈三",
+            "active": true,
+            "templates": 0
+          },
+          {
+            "employeeId": "E20012",
+            "name": "褚四",
+            "active": true,
+            "templates": 0
+          }
+        ],
+        "page": 2,
+        "size": 10,
+        "total": 12,
+        "totalPages": 2
+      }
+    },
+    {
+      "name": "T17_disable_employee",
+      "ok": true,
+      "status": 200,
+      "durationMs": 17,
+      "contentType": "application/json",
+      "response": {
+        "message": "员工已停用，人脸模板已删除"
+      }
+    },
+    {
+      "name": "T18_disable_visible",
+      "ok": true,
+      "status": 200,
+      "durationMs": 2,
+      "contentType": "application/json",
+      "response": {
+        "items": [
+          {
+            "employeeId": "E19901",
+            "name": "停用甲",
+            "active": false,
+            "templates": 0
+          },
+          {
+            "employeeId": "E19902",
+            "name": "停用乙",
+            "active": false,
+            "templates": 0
+          },
+          {
+            "employeeId": "E20012",
+            "name": "褚四",
+            "active": false,
+            "templates": 0
+          }
+        ],
+        "page": 1,
+        "size": 10,
+        "total": 3,
+        "totalPages": 1
+      }
+    },
+    {
+      "name": "T19_enable_employee",
+      "ok": true,
+      "status": 200,
+      "durationMs": 11,
+      "contentType": "application/json",
+      "response": {
+        "employeeId": "E20012",
+        "active": true,
+        "cacheRefreshed": true,
+        "requiresEnrollment": true,
+        "message": "员工已启用，请重新登记人脸后使用识别"
+      }
+    },
+    {
+      "name": "T20_refresh_after_mutations",
+      "ok": true,
+      "status": 200,
+      "durationMs": 7,
+      "contentType": "application/json",
+      "response": {
+        "configured": true,
+        "state": "已连接",
+        "lastSync": 1798176099890,
+        "cacheUsable": true,
+        "employees": 14,
+        "templates": 0
+      }
+    },
+    {
+      "name": "T21_events_empty_list",
+      "ok": true,
+      "status": 200,
+      "durationMs": 5,
+      "contentType": "application/json",
+      "response": []
+    },
+    {
+      "name": "T22_retry_unknown_event",
+      "ok": true,
+      "status": 200,
+      "durationMs": 4,
+      "contentType": "application/json",
+      "response": {
+        "updated": 0
+      }
+    },
+    {
+      "name": "T23_camera_status",
+      "ok": true,
+      "status": 200,
+      "durationMs": 2,
+      "contentType": "application/json",
+      "response": {
+        "state": "已关闭",
+        "running": false,
+        "stopping": false,
+        "lastFrame": 0,
+        "index": 0,
+        "captureFps": 0,
+        "previewFps": 0,
+        "encodingMs": 0,
+        "driverFps": 0,
+        "requestedFps": 0,
+        "previewFpsLimit": 0,
+        "width": 640,
+        "height": 480
+      }
+    },
+    {
+      "name": "T24_camera_stop",
+      "ok": true,
+      "status": 200,
+      "durationMs": 3,
+      "contentType": "application/json",
+      "response": {
+        "state": "已关闭",
+        "running": false,
+        "stopping": false,
+        "lastFrame": 0,
+        "index": 0,
+        "captureFps": 0,
+        "previewFps": 0,
+        "encodingMs": 0,
+        "driverFps": 0,
+        "requestedFps": 0,
+        "previewFpsLimit": 0,
+        "width": 640,
+        "height": 480
+      }
+    },
+    {
+      "name": "T25_camera_start_disabled_503",
+      "ok": true,
+      "status": 503,
+      "durationMs": 3,
+      "contentType": "application/json",
+      "response": {
+        "message": "摄像头已禁用"
+      }
+    },
+    {
+      "name": "T26_camera_get_rejected_405",
+      "ok": true,
+      "status": 405,
+      "durationMs": 5,
+      "contentType": "application/json",
+      "response": {
+        "message": "请求方法不支持，请使用 POST"
+      }
+    },
+    {
+      "name": "T27_camera_frame_503",
+      "ok": true,
+      "status": 503,
+      "durationMs": 4,
+      "contentType": "application/json",
+      "response": {
+        "message": "摄像头没有新画面"
+      }
+    },
+    {
+      "name": "T28_camera_stream_503",
+      "ok": true,
+      "status": 503,
+      "durationMs": 3,
+      "contentType": "application/json",
+      "response": {
+        "message": "摄像头没有新画面"
+      }
+    },
+    {
+      "name": "T29_recognition_disable",
+      "ok": true,
+      "status": 200,
+      "durationMs": 4,
+      "contentType": "application/json",
+      "response": {
+        "enabled": false,
+        "message": "识别暂不可用，请检查摄像头与本地存储",
+        "recognition": {
+          "faceCount": 0,
+          "message": null,
+          "employeeId": null,
+          "employeeName": null,
+          "similarity": 0,
+          "runnerUp": 0,
+          "box": null,
+          "accepted": false,
+          "blur": 0,
+          "brightness": 0
+        },
+        "confirmed": false,
+        "attendanceActive": false,
+        "enrollmentActive": false,
+        "lastEvent": null,
+        "inferenceMs": 0,
+        "frameAt": 0,
+        "recognitionOnly": true
+      }
+    },
+    {
+      "name": "T30_recognition_enable",
+      "ok": true,
+      "status": 200,
+      "durationMs": 5,
+      "contentType": "application/json",
+      "response": {
+        "enabled": true,
+        "message": "识别暂不可用，请检查摄像头与本地存储",
+        "recognition": {
+          "faceCount": 0,
+          "message": null,
+          "employeeId": null,
+          "employeeName": null,
+          "similarity": 0,
+          "runnerUp": 0,
+          "box": null,
+          "accepted": false,
+          "blur": 0,
+          "brightness": 0
+        },
+        "confirmed": false,
+        "attendanceActive": false,
+        "enrollmentActive": false,
+        "lastEvent": null,
+        "inferenceMs": 0,
+        "frameAt": 0,
+        "recognitionOnly": true
+      }
+    },
+    {
+      "name": "T31_enroll_empty_body_400",
+      "ok": true,
+      "status": 400,
+      "durationMs": 4,
+      "contentType": "application/json",
+      "response": {
+        "message": "员工编号仅支持 1～64 位字母、数字、点、横线、下划线"
+      }
+    },
+    {
+      "name": "T32_enroll_valid_request_camera_disabled_503",
+      "ok": true,
+      "status": 503,
+      "durationMs": 4,
+      "contentType": "application/json",
+      "response": {
+        "message": "摄像头没有新画面"
+      }
+    },
+    {
+      "name": "T33_enroll_invalid_file_400",
+      "ok": true,
+      "status": 400,
+      "durationMs": 92,
+      "contentType": "application/json",
+      "response": {
+        "message": "仅支持可解码的 JPEG/PNG 图片"
+      }
+    },
+    {
+      "name": "T34_enroll_blank_face_rejected_400",
+      "ok": true,
+      "status": 400,
+      "durationMs": 37,
+      "contentType": "application/json",
+      "response": {
+        "message": "未检测到人脸"
+      }
+    },
+    {
+      "name": "T35_face_check_blank_image",
+      "ok": true,
+      "status": 200,
+      "durationMs": 14,
+      "contentType": "application/json",
+      "response": {
+        "faceCount": 0,
+        "message": "未检测到人脸",
+        "employeeId": null,
+        "employeeName": null,
+        "similarity": 0,
+        "runnerUp": 0,
+        "box": null,
+        "accepted": false,
+        "blur": 0,
+        "brightness": 0
+      }
+    },
+    {
+      "name": "T36_enroll_file_over_8mb",
+      "ok": false,
+      "status": 500,
+      "durationMs": 99,
+      "contentType": "application/json",
+      "response": {
+        "message": "操作失败，请检查输入或服务配置"
+      },
+      "detail": "expected 400/413 for oversized file, got 500: {\"message\":\"操作失败，请检查输入或服务配置\"}"
+    },
+    {
+      "name": "T37_malformed_json_patch",
+      "ok": false,
+      "status": 500,
+      "durationMs": 6,
+      "contentType": "application/json",
+      "response": {
+        "message": "操作失败，请检查输入或服务配置"
+      },
+      "detail": "expected 400/415 for malformed JSON, got 500: {\"message\":\"操作失败，请检查输入或服务配置\"}"
+    },
+    {
+      "name": "T38_unknown_api_path",
+      "ok": true,
+      "status": 404,
+      "durationMs": 16,
+      "contentType": "application/json",
+      "response": {
+        "timestamp": "2026-12-25T05:21:40.218+00:00",
+        "status": 404,
+        "error": "Not Found",
+        "path": "/api/no-such-endpoint"
+      }
+    },
+    {
+      "name": "T39_removed_login",
+      "ok": true,
+      "status": 404,
+      "durationMs": 6,
+      "contentType": "application/json",
+      "response": {
+        "timestamp": "2026-12-25T05:21:40.226+00:00",
+        "status": 404,
+        "error": "Not Found",
+        "path": "/login"
+      }
+    },
+    {
+      "name": "T40_removed_csrf",
+      "ok": true,
+      "status": 404,
+      "durationMs": 5,
+      "contentType": "application/json",
+      "response": {
+        "timestamp": "2026-12-25T05:21:40.232+00:00",
+        "status": 404,
+        "error": "Not Found",
+        "path": "/api/csrf"
+      }
+    },
+    {
+      "name": "T41_config_file_not_web_accessible",
+      "ok": true,
+      "status": 404,
+      "durationMs": 15,
+      "contentType": "application/json",
+      "response": {
+        "timestamp": "2026-12-25T05:21:40.238+00:00",
+        "status": 404,
+        "error": "Not Found",
+        "path": "/config/env.ps1"
+      }
+    },
+    {
+      "name": "T42_face_live_status",
+      "ok": true,
+      "status": 200,
+      "durationMs": 4,
+      "contentType": "application/json",
+      "response": {
+        "camera": {
+          "state": "摄像头已禁用",
+          "running": false,
+          "stopping": false,
+          "lastFrame": 0,
+          "index": 0,
+          "captureFps": 0,
+          "previewFps": 0,
+          "encodingMs": 0,
+          "driverFps": 0,
+          "requestedFps": 0,
+          "previewFpsLimit": 0,
+          "width": 640,
+          "height": 480
+        },
+        "recognition": {
+          "enabled": true,
+          "message": "识别暂不可用，请检查摄像头与本地存储",
+          "recognition": {
+            "faceCount": 0,
+            "message": null,
+            "employeeId": null,
+            "employeeName": null,
+            "similarity": 0,
+            "runnerUp": 0,
+            "box": null,
+            "accepted": false,
+            "blur": 0,
+            "brightness": 0
+          },
+          "confirmed": false,
+          "attendanceActive": false,
+          "enrollmentActive": false,
+          "lastEvent": null,
+          "inferenceMs": 0,
+          "frameAt": 0,
+          "recognitionOnly": true
+        },
+        "thirdPartyStatus": "等待实时识别视频连接",
+        "serverTime": 1798176100252
+      }
+    },
+    {
+      "name": "T43_cors_evil_origin_read",
+      "ok": true,
+      "status": 200,
+      "durationMs": 9,
+      "contentType": "application/json",
+      "response": [
+        {
+          "employeeId": "E10001",
+          "name": "张三",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10002",
+          "name": "李四",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10003",
+          "name": "王五",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10004",
+          "name": "赵六",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10005",
+          "name": "钱七",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10006",
+          "name": "孙八",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10007",
+          "name": "周九",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10008",
+          "name": "吴十",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10009",
+          "name": "郑一",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10010",
+          "name": "冯二",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E10011",
+          "name": "陈三",
+          "active": true,
+          "templates": 0
+        },
+        {
+          "employeeId": "E19901",
+          "name": "停用甲",
+          "active": false,
+          "templates": 0
+        },
+        {
+          "employeeId": "E19902",
+          "name": "停用乙",
+          "active": false,
+          "templates": 0
+        },
+        {
+          "employeeId": "E20012",
+          "name": "褚四",
+          "active": true,
+          "templates": 0
+        }
+      ]
+    },
+    {
+      "name": "T44_cors_evil_origin_preflight_delete",
+      "ok": true,
+      "status": 200,
+      "durationMs": 3,
+      "contentType": null,
+      "response": ""
+    },
+    {
+      "name": "T45_static__",
+      "ok": true,
+      "status": 200,
+      "durationMs": 9,
+      "contentType": "text/html",
+      "response": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n    <title>人脸考勤终端</title>\n    <link rel=\"stylesheet\" href=\"/app.css?v=employee-pagination-toolbar\">\n</head>\n<body>\n<header>\n    <div><span class=\"eyebrow\">WEISHI · USB FACE TERMINAL</span>\n        <h1>人脸视频考勤</h1>\n        <p>DS-UVC-E12 · Java 本地识别 · 云端人脸库</p></div>\n    <button id=\"refresh\">同步云端模板</button>\n</header>\n<main>\n    <!-- 摄像头实时画面、检测框和当前识别结果。 -->\n    <section class=\"card live\">\n        <div class=\"section-title\"><h2>实时画面</h2></div>\n        <div class=\"video\">\n            <canvas id=\"camera\" width=\"640\" height=\"480\" aria-label=\"实时摄像头画面\"></canvas>\n            <div id=\"cameraNotice\" role=\"status\">正在连接摄像头</div>\n            <canvas id=\"boxes\"></canvas>\n        </div>\n        <div class=\"recognition\"><strong id=\"message\">加载状态中…</strong><span id=\"identity\"></span></div>\n        <div class=\"meta\" id=\"cameraState\"></div>\n    </section>\n    <!-- 模板缓"
+    },
+    {
+      "name": "T45_static__index_html",
+      "ok": true,
+      "status": 200,
+      "durationMs": 3,
+      "contentType": "text/html",
+      "response": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n    <title>人脸考勤终端</title>\n    <link rel=\"stylesheet\" href=\"/app.css?v=employee-pagination-toolbar\">\n</head>\n<body>\n<header>\n    <div><span class=\"eyebrow\">WEISHI · USB FACE TERMINAL</span>\n        <h1>人脸视频考勤</h1>\n        <p>DS-UVC-E12 · Java 本地识别 · 云端人脸库</p></div>\n    <button id=\"refresh\">同步云端模板</button>\n</header>\n<main>\n    <!-- 摄像头实时画面、检测框和当前识别结果。 -->\n    <section class=\"card live\">\n        <div class=\"section-title\"><h2>实时画面</h2></div>\n        <div class=\"video\">\n            <canvas id=\"camera\" width=\"640\" height=\"480\" aria-label=\"实时摄像头画面\"></canvas>\n            <div id=\"cameraNotice\" role=\"status\">正在连接摄像头</div>\n            <canvas id=\"boxes\"></canvas>\n        </div>\n        <div class=\"recognition\"><strong id=\"message\">加载状态中…</strong><span id=\"identity\"></span></div>\n        <div class=\"meta\" id=\"cameraState\"></div>\n    </section>\n    <!-- 模板缓"
+    },
+    {
+      "name": "T45_static__face_html",
+      "ok": true,
+      "status": 200,
+      "durationMs": 4,
+      "contentType": "text/html",
+      "response": "<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>实时人脸识别</title>\n  <link rel=\"stylesheet\" href=\"/face.css?v=bright-error\">\n</head>\n<body>\n  <main id=\"viewer\" aria-label=\"实时人脸识别\">\n    <!-- 视频和检测框使用同一种缩放方式，切换显示模式时保持对齐。 -->\n    <div id=\"video\" class=\"video\">\n      <canvas id=\"camera\" width=\"640\" height=\"480\" aria-label=\"实时摄像头画面\"></canvas>\n      <canvas id=\"boxes\" width=\"640\" height=\"480\" aria-hidden=\"true\"></canvas>\n      <div id=\"cameraNotice\" role=\"status\">正在连接摄像头</div>\n    </div>\n    <header>\n      <h1>实时画面</h1>\n      <div class=\"controls\">\n        <button id=\"fit\" type=\"button\">完整画面</button>\n        <button id=\"fullscreen\" type=\"button\">\n          <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n            <path class=\"expand\" d=\"M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5\"/>\n            <path class=\"shrink\" d=\"M4 9h5V4m6 0v5h5M9 20v-5H4m11 5v-5h5\"/>\n          </svg>\n          <span id=\"fullscreenL"
+    },
+    {
+      "name": "T45_static__app_js",
+      "ok": true,
+      "status": 200,
+      "durationMs": 4,
+      "contentType": "application/javascript",
+      "response": "'use strict';\n// 管理页负责查询状态、登记人脸和管理员工。\n// 分开记录操作、播放器和状态刷新，避免用户操作或轮询相互重入。\nlet busy=false,streamRetryAt=0,statusBusy=false;\nlet pageInactive = false;\nlet employeePage = 1, employeeTotalPages = 0, employeeRequest = 0, employeesLoading = false;\nlet employeePageSize = 10;\nlet editingEmployeeId;\nconst $=id=>document.getElementById(id);\nconst video=new VideoPreview.Player($('camera'),{\n  error: error => {\n    showCameraNotice(error.message);\n    streamRetryAt = Date.now() + 1000;\n  },\n  ended: () => {\n    const now = Date.now();\n    if (streamRetryAt <= now) showCameraNotice('视频连接已断开，正在重连…');\n    streamRetryAt = Math.max(streamRetryAt, now + 250);\n  },\n  frame:()=>{$('cameraNotice').hidden=true;},\n  cleared:()=>{\n    const boxes=$('boxes');boxes.getContext('2d').clearRect(0,0,boxes.width,boxes.height);\n    $('identity').textContent='';\n  }\n});\n// 统一读取后端 JSON，并把接口错误转成页面可展示的消息。\nasync function fetchJson(url,options={}){\n  const response=await fetch(url,{...options,cache:'no-store'});\n  const type"
+    },
+    {
+      "name": "T45_static__face_js",
+      "ok": true,
+      "status": 200,
+      "durationMs": 4,
+      "contentType": "application/javascript",
+      "response": "'use strict';\n// 实时页订阅识别状态和视频流，考勤判定与上报由后端处理。\n(() => {\n  const $ = id => document.getElementById(id);\n  const waiting = '等待确认识别结果';\n  let latest = null, inFlight = false, closed = false, retryAt = 0, serverOffset = 0;\n  const number = value => (Number(value) || 0).toFixed(1);\n  const video = new VideoPreview.Player($('camera'), {\n    error: error => { showNotice(error.message); retryAt = Date.now() + 1500; },\n    ended: () => { retryAt = Math.max(retryAt, Date.now() + 250); },\n    frame: () => { $('cameraNotice').hidden = true; drawBox(); },\n    cleared: () => {\n      const boxes = $('boxes');\n      boxes.getContext('2d').clearRect(0, 0, boxes.width, boxes.height);\n      $('identity').textContent = '';\n      $('message').dataset.state = 'unknown';\n      $('message').textContent = latest?.camera.running === false ? '视频已关闭' : waiting;\n      $('attendanceState').textContent = '';\n      showNotice('视频已停止，等待开启');\n    }\n  });\n\n  function showNotice(message) {\n    $('cameraNotice').textContent"
+    },
+    {
+      "name": "T45_static__preview_js",
+      "ok": true,
+      "status": 200,
+      "durationMs": 4,
+      "contentType": "application/javascript",
+      "response": "'use strict';\n// 两个页面共用的 MJPEG 播放器。接收和显示帧率按实际事件分别统计。\n(function(root){\n  // 保留最近两秒的帧时间，画面停滞时将当前帧率归零。\n  class FrameRate {\n    constructor(){this.times=[];}\n    tick(at=performance.now()){this.times.push(at);this.trim(at);}\n    trim(at){while(this.times.length&&at-this.times[0]>2000)this.times.shift();}\n    value(at=performance.now()){\n      this.trim(at);const t=this.times;if(t.length<2||at-t[t.length-1]>1000)return 0;\n      return (t.length-1)*1000/Math.max(1,t[t.length-1]-t[0]);\n    }\n    maxGap(at=performance.now()){this.trim(at);let gap=0;for(let i=1;i<this.times.length;i++)gap=Math.max(gap,this.times[i]-this.times[i-1]);return this.times.length?Math.max(gap,at-this.times[this.times.length-1]):0;}\n  }\n  // 网络数据块可能切断帧头或帧体，按 Content-Length 累积完整 JPEG。\n  class MjpegParser {\n    constructor(onFrame){this.onFrame=onFrame;this.buffer=new Uint8Array(0);this.headers=null;this.length=0;}\n    push(chunk){\n      if(chunk.length>16*1024*1024)throw Error('视频数据块过大');\n      const joined=new Uint8Arr"
+    },
+    {
+      "name": "T45_static__app_css",
+      "ok": true,
+      "status": 200,
+      "durationMs": 2,
+      "contentType": "text/css",
+      "response": ":root{font-family:system-ui,-apple-system,\"Microsoft YaHei\",sans-serif;color:#182a37;background:#f1f5f7;font-size:15px}*{box-sizing:border-box}body{margin:0}header,main,footer{max-width:1280px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:32px 24px 24px}.eyebrow{font-size:11px;letter-spacing:2px;color:#487886;font-weight:700}h1{font-size:30px;margin:8px 0}header p{color:#657985;margin:0}main{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;padding:0 24px}h2{font-size:18px;margin:0 0 18px}.card{background:white;border:1px solid #dce5ea;border-radius:14px;padding:24px;box-shadow:0 3px 10px #18343d05}.wide{grid-column:1/-1}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.section-title h2{margin:0 0 14px}.video{position:relative;background:#152530;border-radius:10px;aspect-ratio:4/3;overflow:hidden;color:#e5eef3;display:grid;place-items:center}.video img{width:100%;height:100%;object-fit:contain}.video c"
+    },
+    {
+      "name": "T45_static__face_css",
+      "ok": true,
+      "status": 200,
+      "durationMs": 3,
+      "contentType": "text/css",
+      "response": ":root {\n  font-family: system-ui, -apple-system, \"Microsoft YaHei\", sans-serif;\n  background: #080f16;\n  color: #fff;\n  --edge: clamp(14px, 2.3vw, 42px);\n}\n* { box-sizing: border-box; }\nbody { margin: 0; }\n#viewer { position: fixed; inset: 0; overflow: hidden; background: #080f16; }\n.video, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }\n/* 只改变显示尺寸，保留原始像素坐标用于绘制人脸框。 */\ncanvas { display: block; object-fit: cover; pointer-events: none; }\n.video[data-fit=\"contain\"] canvas { object-fit: contain; }\n#cameraNotice {\n  position: absolute;\n  left: 50%;\n  top: 50%;\n  transform: translate(-50%, -50%);\n  width: max-content;\n  max-width: 90%;\n  text-align: center;\n  color: #dce5ed;\n  font-size: clamp(16px, 1.5vw, 24px);\n}\n\n/* 渐变层不拦截视频区域的双击操作。 */\nheader, footer {\n  position: absolute;\n  left: 0;\n  right: 0;\n  display: flex;\n  justify-content: space-between;\n  gap: 12px;\n  padding: var(--edge);\n  text-shadow: 0 1px 5px #0009;\n  pointer-events: none;\n}\nheader {\n  top: 0;\n  align-ite"
+    },
+    {
+      "name": "T46_concurrent_20_employee_reads",
+      "ok": true,
+      "detail": "all 20 responses consistent"
+    }
+  ]
+}

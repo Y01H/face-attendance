@@ -1,0 +1,46 @@
+{
+  "corsGet": {
+    "status": 200,
+    "allowOrigin": "http://evil.example",
+    "allowCredentials": "true",
+    "contentType": "application/json",
+    "body": []
+  },
+  "corsPreflight": {
+    "status": 200,
+    "allowOrigin": "http://evil.example",
+    "allowCredentials": "true",
+    "allowMethods": "DELETE",
+    "allowHeaders": "content-type"
+  },
+  "unauthenticatedStatus": {
+    "status": 200,
+    "wwwAuthenticate": null
+  },
+  "unauthenticatedRecognitionToggle": {
+    "status": 200,
+    "body": {
+      "enabled": false,
+      "message": "人脸缓存尚未同步或已过期，请连接云端",
+      "recognition": {
+        "faceCount": 0,
+        "message": null,
+        "employeeId": null,
+        "employeeName": null,
+        "similarity": 0,
+        "runnerUp": 0,
+        "box": null,
+        "accepted": false,
+        "blur": 0,
+        "brightness": 0
+      },
+      "confirmed": false,
+      "attendanceActive": false,
+      "enrollmentActive": false,
+      "lastEvent": null,
+      "inferenceMs": 0,
+      "frameAt": 0,
+      "recognitionOnly": true
+    }
+  }
+}

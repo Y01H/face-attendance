@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "beforeCount": 3,
+  "retry": {
+    "updated": 1
+  },
+  "afterEvent": {
+    "eventId": "22222222-2222-4222-8222-222222222222",
+    "employeeId": "E10002",
+    "employeeName": "李四",
+    "deviceId": "qa-terminal",
+    "occurredAt": "2026-12-25T03:55:00Z",
+    "punchType": "PUNCH",
+    "similarity": 0.82,
+    "cloudStatus": "SYNCED",
+    "remoteStatus": "PENDING",
+    "retryCount": 0,
+    "lastError": null,
+    "nextAttempt": 0
+  }
+}

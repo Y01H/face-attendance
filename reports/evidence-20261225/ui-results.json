@@ -1,0 +1,212 @@
+{
+  "base": "http://127.0.0.1:18090",
+  "browser": "Chrome/159.0.8154.59",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "total": 21,
+  "passed": 21,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "U01_index_title",
+      "ok": true,
+      "detail": "人脸考勤终端"
+    },
+    {
+      "name": "U02_index_employee_page_1",
+      "ok": true,
+      "detail": "10 rows, 共 12 名员工, 第 1 / 2 页"
+    },
+    {
+      "name": "U03_index_cloud_connected",
+      "ok": true,
+      "detail": "已连接 · 缓存可用 / 0 个 / 14 名员工"
+    },
+    {
+      "name": "U04_index_camera_disabled_closed",
+      "ok": true,
+      "detail": "摄像头已禁用 / 摄像头已禁用 · 预览不限帧 · 采集 0.0 FPS · 编码 0.0 FPS · 接收 0.0 FPS · 显示 0.0 FPS · 识别 0 ms"
+    },
+    {
+      "name": "U05_index_has_no_photo_upload_controls",
+      "ok": true,
+      "detail": "UI only exposes camera enrollment as designed"
+    },
+    {
+      "name": "U06_index_page_2",
+      "ok": true,
+      "detail": "2 rows, 第 2 / 2 页"
+    },
+    {
+      "name": "U07_index_filter_inactive",
+      "ok": true,
+      "detail": "2 rows, 共 2 名员工"
+    },
+    {
+      "name": "U08_index_page_size_5",
+      "ok": true,
+      "detail": "5 rows, 第 1 / 3 页"
+    },
+    {
+      "name": "U09_index_manual_cloud_refresh",
+      "ok": true,
+      "detail": "云端模板同步完成"
+    },
+    {
+      "name": "U10_rename_dialog_opens",
+      "ok": true,
+      "detail": "edit dialog open=true"
+    },
+    {
+      "name": "U11_rename_employee_from_ui",
+      "ok": true,
+      "detail": "员工编号已改为 E30001"
+    },
+    {
+      "name": "U12_rename_restored_after_test",
+      "ok": true,
+      "detail": "restore HTTP 200"
+    },
+    {
+      "name": "U13_face_title",
+      "ok": true,
+      "detail": "实时人脸识别"
+    },
+    {
+      "name": "U14_face_camera_closed_message",
+      "ok": true,
+      "detail": "视频已关闭 / 摄像头已禁用"
+    },
+    {
+      "name": "U15_face_metrics_note_closed",
+      "ok": true,
+      "detail": "摄像头已禁用 · 预览不限帧 · 采集 0.0 FPS · 编码 0.0 FPS · 接收 0.0 FPS · 显示 0.0 FPS · 识别 0.0 ms"
+    },
+    {
+      "name": "U16_face_fit_toggle",
+      "ok": true,
+      "detail": "铺满画面"
+    },
+    {
+      "name": "U17_face_fit_toggle_back",
+      "ok": true,
+      "detail": "完整画面"
+    },
+    {
+      "name": "U18_no_console_errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "U19_no_page_exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "U20_no_unexpected_4xx_5xx_api",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "U21_employee_flow_network_seen",
+      "ok": true,
+      "detail": "23 API responses observed"
+    }
+  ],
+  "consoleErrors": [],
+  "exceptions": [],
+  "badResponses": [],
+  "apiRequests": [
+    {
+      "url": "http://127.0.0.1:18090/api/employees/page?status=active&page=1&size=10",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/employees/page?status=active&page=2&size=10",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/employees/page?status=inactive&page=1&size=10",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/employees/page?status=all&page=1&size=10",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/employees/page?status=all&page=1&size=5",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/gallery/refresh",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/employees/page?status=all&page=1&size=5",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/employees/page?status=active&page=1&size=5",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/employees/number",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/employees/page?status=active&page=1&size=5",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/status",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/face/live",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/face/live",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/face/live",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/face/live",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/face/live",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18090/api/face/live",
+      "status": 200
+    }
+  ]
+}

@@ -1,11 +1,123 @@
-:root{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;font-size:15px;color:#182a37;background:#f1f5f7}
-*{box-sizing:border-box}body{margin:0}main{width:min(960px,100%);margin:24px auto;padding:0 18px}
-.live-card{padding:24px;background:#fff;border:1px solid #dce5ea;border-radius:14px;box-shadow:0 3px 10px #18343d05}
-h1{font-size:18px;line-height:1.4;margin:0 0 16px}
-.video{position:relative;min-height:200px;background:#152530;border-radius:10px;overflow:hidden;color:#e5eef3}
-#camera{display:block;width:100%;height:auto}#boxes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-#cameraNotice{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:90%;text-align:center;padding:12px;background:#152530dd;border-radius:6px;z-index:4;font-size:14px}
-.recognition{min-height:62px;padding:18px 0 8px;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}
-.recognition strong{font-size:20px;line-height:1.4;color:#067d76}.recognition strong[data-state="unknown"]{color:#9b690e}.recognition span:empty{display:none}
-.meta{color:#687d8b;font-size:13px;line-height:1.75;margin-top:4px}
-@media(max-width:600px){main{margin:12px auto;padding:0 10px}.live-card{padding:16px}.recognition strong{font-size:18px}}
+:root {
+  font-family: system-ui, -apple-system, "Microsoft YaHei", sans-serif;
+  background: #080f16;
+  color: #fff;
+  --edge: clamp(14px, 2.3vw, 42px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+#viewer { position: fixed; inset: 0; overflow: hidden; background: #080f16; }
+.video, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* 只改变显示尺寸，保留原始像素坐标用于绘制人脸框。 */
+canvas { display: block; object-fit: cover; pointer-events: none; }
+.video[data-fit="contain"] canvas { object-fit: contain; }
+#cameraNotice {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 90%;
+  text-align: center;
+  color: #dce5ed;
+  font-size: clamp(16px, 1.5vw, 24px);
+}
+
+/* 渐变层不拦截视频区域的双击操作。 */
+header, footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: var(--edge);
+  text-shadow: 0 1px 5px #0009;
+  pointer-events: none;
+}
+header {
+  top: 0;
+  align-items: center;
+  padding-bottom: 7vh;
+  background: linear-gradient(#040c16a8, transparent);
+}
+h1 { display: flex; align-items: center; gap: 10px; font-size: clamp(16px, 1.2vw, 20px); margin: 0; }
+h1::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #acb6c1; }
+.video:has(#cameraNotice[hidden]) + header h1::before { background: #46edbd; box-shadow: 0 0 0 4px #46edbd30; }
+.controls { display: flex; gap: 8px; pointer-events: auto; }
+button, summary {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid #ffffff45;
+  background: #08121db3;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  user-select: none;
+}
+button:hover, summary:hover, details[open] summary { background: #1c3045ed; }
+button:focus-visible, summary:focus-visible { outline: 2px solid #67ffe1; outline-offset: 3px; }
+svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+.shrink, #viewer:fullscreen .expand { display: none; }
+#viewer:fullscreen .shrink { display: block; }
+
+footer {
+  bottom: 0;
+  align-items: flex-end;
+  padding-top: 12vh;
+  background: linear-gradient(transparent, #030b15b8 65%, #030b15eb);
+}
+.result { min-width: 0; overflow-wrap: anywhere; }
+.recognition { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
+#message { font-size: clamp(22px, 2.2vw, 40px); line-height: 1.3; }
+#message[data-state="recognized"] { color: #63f5c8; }
+#message[data-state="error"] {
+  max-width: 100%;
+  max-height: 32vh;
+  overflow: auto;
+  pointer-events: auto;
+  white-space: pre-wrap;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #e50921;
+  color: #fff;
+  border: 2px solid #ffffffd9;
+  box-shadow: 0 3px 12px #0005;
+  text-shadow: none;
+  font-size: clamp(18px, 1.65vw, 30px);
+  font-weight: 700;
+  line-height: 1.45;
+}
+#identity { font-size: clamp(16px, 1.4vw, 26px); font-weight: 600; }
+#identity:empty { display: none; }
+#attendanceState { margin-top: 8px; color: #e1e9f1; font-size: clamp(13px, 1vw, 17px); }
+details { position: relative; flex: none; pointer-events: auto; }
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: translateY(2px) rotate(-45deg); }
+details[open] summary::after { transform: translateY(-2px) rotate(135deg); }
+#cameraState {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  width: min(360px, 90vw);
+  padding: 14px 16px;
+  background: #08121def;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.8;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 600px), (max-height: 440px) {
+  :root { --edge: 12px; }
+  button, summary { font-size: 13px; padding: 0 9px; }
+  .controls, h1 { gap: 6px; }
+  #attendanceState { margin-top: 4px; }
+  #message { font-size: 20px; }
+}

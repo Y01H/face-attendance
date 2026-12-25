@@ -1,3 +1,4 @@
+# HTTP 服务及错误响应。默认只监听本机。
 server:
   address: ${SERVER_ADDRESS:127.0.0.1}
   port: ${SERVER_PORT:8080}
@@ -10,28 +11,33 @@ spring:
       max-request-size: 9MB
   jackson:
     time-zone: UTC
+  # 识别、模板刷新与考勤补传使用独立的调度任务。
   task:
     scheduling:
       pool:
         size: 3
+# 终端身份、本地存储及模型特征加密配置。
 app:
-  admin-user: ${ADMIN_USER:admin}
-  admin-password: ${ADMIN_PASSWORD:}
   feature-key: ${FEATURE_KEY:}
   data-dir: ${DATA_DIR:./data}
   local-password: ${LOCAL_DB_PASSWORD:}
   device-id: ${DEVICE_ID:terminal-001}
   punch-type: ${PUNCH_TYPE:PUNCH}
+  # 视频采集设备与预览编码设置。
   camera:
     enabled: ${CAMERA_ENABLED:true}
+    auto-start: ${CAMERA_AUTO_START:true}
     index: ${CAMERA_INDEX:0}
     backend: ${CAMERA_BACKEND:auto}
     width: ${CAMERA_WIDTH:640}
     height: ${CAMERA_HEIGHT:480}
-    fps: ${CAMERA_FPS:30}
+    # 0：不指定硬件帧率，采用驱动协商结果；正数：请求指定帧率。
+    fps: ${CAMERA_FPS:0}
     fourcc: ${CAMERA_FOURCC:MJPG}
-    preview-fps: ${PREVIEW_FPS:25}
+    # 0：新帧到达即编码，不进行软件限帧。
+    preview-fps: ${PREVIEW_FPS:0}
     jpeg-quality: ${JPEG_QUALITY:75}
+  # 模型推理、质量过滤、连续帧确认与打卡去重。
   face:
     detector: ${DETECTOR_MODEL:./models/face_detection_yunet_2023mar.onnx}
     recognizer: ${RECOGNIZER_MODEL:./models/face_recognition_sface_2021dec.onnx}
@@ -44,18 +50,27 @@ app:
     dedup-seconds: ${DEDUP_SECONDS:60}
     cache-ttl-hours: ${CACHE_TTL_HOURS:24}
     threads: ${OPENCV_THREADS:2}
+    # true 时跳过打卡落库和云库备份，仍可通过 third-party.enabled 上报识别结果。
+    recognition-only: ${RECOGNITION_ONLY:true}
+  # 云端模板同步与考勤备份数据库。
   cloud:
     enabled: ${CLOUD_ENABLED:true}
     url: ${CLOUD_DB_URL:}
     username: ${CLOUD_DB_USER:}
     password: ${CLOUD_DB_PASSWORD:}
     refresh-ms: ${CLOUD_REFRESH_MS:30000}
+  # 考勤上报地址、工位来源、字段映射与重试策略。
   third-party:
     enabled: ${THIRD_PARTY_ENABLED:false}
     url: ${THIRD_PARTY_URL:}
+    station-uuid-url: ${STATION_UUID_URL:}
+    allow-lan-http: ${THIRD_PARTY_ALLOW_LAN_HTTP:false}
+    compact-payload: ${THIRD_PARTY_COMPACT_PAYLOAD:false}
+    since: ${THIRD_PARTY_SINCE:}
     token: ${THIRD_PARTY_TOKEN:}
     success-field: ${THIRD_PARTY_SUCCESS_FIELD:success}
     success-value: ${THIRD_PARTY_SUCCESS_VALUE:true}
+    success-code: ${THIRD_PARTY_SUCCESS_CODE:}
     max-retries: ${THIRD_PARTY_MAX_RETRIES:12}
     event-id-field: ${THIRD_PARTY_EVENT_ID_FIELD:eventId}
     employee-id-field: ${THIRD_PARTY_EMPLOYEE_ID_FIELD:employeeId}

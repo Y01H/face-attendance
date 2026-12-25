@@ -1,0 +1,10 @@
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Cache-Control: no-store
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+
+{"camera":{"state":"已关闭","running":false,"stopping":false,"lastFrame":0,"index":0,"captureFps":0.0,"previewFps":0.0,"encodingMs":0.0,"driverFps":0.0,"requestedFps":0,"previewFpsLimit":0,"width":640,"height":480},"recognition":{"enabled":true,"message":"人脸缓存尚未同步或已过期，请连接云端","recognition":{"faceCount":0,"message":null,"employeeId":null,"employeeName":null,"similarity":0.0,"runnerUp":0.0,"box":null,"accepted":false,"blur":0.0,"brightness":0.0},"confirmed":false,"attendanceActive":false,"enrollmentActive":false,"lastEvent":null,"inferenceMs":0.0,"frameAt":0,"recognitionOnly":true},"thirdPartyStatus":"等待实时识别视频连接","serverTime":1798167821741}

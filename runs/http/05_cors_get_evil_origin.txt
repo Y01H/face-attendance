@@ -1,0 +1,11 @@
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Access-Control-Allow-Origin: http://evil.example
+Access-Control-Allow-Credentials: true
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Fri, 25 Dec 2026 03:03:41 GMT
+
+[{"employeeId":"E10001","name":"张三","active":true,"templates":0},{"employeeId":"E10002","name":"李四","active":true,"templates":0},{"employeeId":"E10003","name":"王五","active":false,"templates":0}]

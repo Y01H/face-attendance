@@ -17,6 +17,8 @@ $env:LOCAL_DB_PASSWORD = 'A5Gdv+kHEP5kF9yDfRVcRg58+OHnWw/o'
 $env:DEVICE_ID = 'terminal-001'
 # 打卡类型（如 PUNCH 上班/通用打卡）
 $env:PUNCH_TYPE = 'PUNCH'
+# true 仅识别并按第三方开关上报，不保存本地打卡记录
+$env:RECOGNITION_ONLY = 'true'
 
 # ===== 云端数据库（MySQL） =====
 # 是否启用云端同步
@@ -41,10 +43,11 @@ $env:SERVER_ADDRESS = '127.0.0.1'
 $env:SERVER_PORT = '8080'
 
 # ===== 第三方打卡接口对接 =====
-# 是否启用向第三方系统推送打卡记录
-$env:THIRD_PARTY_ENABLED = 'false'
+# 是否向第三方系统推送确认通过的识别结果，两种模式均适用
+$env:THIRD_PARTY_ENABLED = 'true'
 # 第三方打卡接口地址
-$env:THIRD_PARTY_URL = 'https://your-attendance.example.com/api/punch'
+$env:THIRD_PARTY_URL = 'http://192.168.100.202:8888/api/face/saveFace'
+$env:STATION_UUID_URL = 'http://192.168.100.205:5001/api/device/uuid'
 # 第三方接口鉴权 Token
 $env:THIRD_PARTY_TOKEN = ''
 # 判断成功的响应字段名
@@ -54,16 +57,20 @@ $env:THIRD_PARTY_SUCCESS_VALUE = 'true'
 
 # ===== 视频预览与性能 =====
 # 摄像头采集帧率
-$env:CAMERA_FPS = '30'
+$env:CAMERA_FPS = '0'
 # 采集画面宽度（像素）
 $env:CAMERA_WIDTH = '1920'
 # 采集画面高度（像素）
 $env:CAMERA_HEIGHT = '1080'
 # 预览推流帧率
-$env:PREVIEW_FPS = '25'
+$env:PREVIEW_FPS = '0'
 # JPEG 压缩质量（1-100，越高越清晰但流量越大）
 $env:JPEG_QUALITY = '100'
 # 视频编码格式（MJPG 解码快、帧率高）
 $env:CAMERA_FOURCC = 'MJPG'
 # OpenCV 计算线程数
 $env:OPENCV_THREADS = '2'
+$env:THIRD_PARTY_ALLOW_LAN_HTTP = 'true'
+$env:THIRD_PARTY_COMPACT_PAYLOAD = 'true'
+$env:THIRD_PARTY_SINCE = '2026-12-08T01:41:18.460Z'
+$env:THIRD_PARTY_SUCCESS_CODE = '200'
